@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: timekeeping-app
+    env: node
+    plan: free
+    buildCommand: npm run install-all && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        fromDatabase:
+          name: timekeeping-db
+          property: connectionString
+  
+  - type: pserv
+    name: timekeeping-db
+    env: mongodb
+    plan: free
+    disk:
+      name: timekeeping-data
+      mountPath: /data/db
+      sizeGB: 1
