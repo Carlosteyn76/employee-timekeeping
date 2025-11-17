@@ -156,7 +156,9 @@ const TimeTracking = () => {
   };
 
   const handleNotesSubmit = () => {
-    if (currentEntry.action === 'stop') {
+    if (currentEntry.action === 'pause') {
+      handlePauseEntry(currentEntry._id, notes);
+    } else if (currentEntry.action === 'stop') {
       handleStopEntry(currentEntry._id, notes);
     } else if (currentEntry.action === 'complete') {
       handleCompleteEntry(currentEntry._id, notes);
@@ -170,23 +172,17 @@ const TimeTracking = () => {
       return (
         <div className="flex space-x-2">
           <button
-            onClick={() => handlePauseEntry(entry._id)}
+            onClick={() => openNotesModal(entry, 'pause')}
             disabled={!!entryLoading}
             className="btn btn-secondary text-xs"
           >
-            {entryLoading === 'pause' ? (
-              <LoadingSpinner size="small" text="" />
-            ) : (
-              <>
-                <Pause className="h-3 w-3 mr-1" />
-                Pause
-              </>
-            )}
+            <Pause className="h-3 w-3 mr-1" />
+            Pause
           </button>
           <button
             onClick={() => openNotesModal(entry, 'stop')}
             disabled={!!entryLoading}
-            className="btn btn-secondary text-xs"
+            className="btn btn-warning text-xs"
           >
             <Square className="h-3 w-3 mr-1" />
             Stop
@@ -221,10 +217,37 @@ const TimeTracking = () => {
           <button
             onClick={() => openNotesModal(entry, 'stop')}
             disabled={!!entryLoading}
-            className="btn btn-secondary text-xs"
+            className="btn btn-warning text-xs"
           >
             <Square className="h-3 w-3 mr-1" />
             Stop
+          </button>
+          <button
+            onClick={() => openNotesModal(entry, 'complete')}
+            disabled={!!entryLoading}
+            className="btn btn-success text-xs"
+          >
+            <CheckCircle className="h-3 w-3 mr-1" />
+            Complete
+          </button>
+        </div>
+      );
+    } else if (entry.status === 'stopped') {
+      return (
+        <div className="flex space-x-2">
+          <button
+            onClick={() => handleResumeEntry(entry._id)}
+            disabled={!!entryLoading}
+            className="btn btn-primary text-xs"
+          >
+            {entryLoading === 'resume' ? (
+              <LoadingSpinner size="small" text="" />
+            ) : (
+              <>
+                <Play className="h-3 w-3 mr-1" />
+                Resume
+              </>
+            )}
           </button>
           <button
             onClick={() => openNotesModal(entry, 'complete')}

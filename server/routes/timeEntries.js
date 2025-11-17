@@ -68,12 +68,12 @@ router.get('/all', adminAuth, async (req, res) => {
   }
 });
 
-// Get currently running activities for user
+// Get currently active activities for user (running, paused, stopped)
 router.get('/running', auth, async (req, res) => {
   try {
     const runningEntries = await TimeEntry.find({
       user: req.user._id,
-      status: { $in: ['running', 'paused'] }
+      status: { $in: ['running', 'paused', 'stopped'] }
     })
     .populate('activity', 'name description')
     .sort({ createdAt: -1 });
