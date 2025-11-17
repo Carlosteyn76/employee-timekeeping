@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://timekeeping-app-production.up.railway.app/api';
 
 // Create axios instance
 const api = axios.create({
@@ -68,7 +68,7 @@ export const timeEntriesAPI = {
   getAllAdmin: (params) => api.get('/time-entries/all', { params }),
   getRunning: () => api.get('/time-entries/running'),
   start: (data) => api.post('/time-entries/start', data),
-  pause: (id) => api.put(`/time-entries/${id}/pause`),
+  pause: (id, notes) => api.put(`/time-entries/${id}/pause`, { notes }),
   resume: (id) => api.put(`/time-entries/${id}/resume`),
   stop: (id, notes) => api.put(`/time-entries/${id}/stop`, { notes }),
   complete: (id, notes) => api.put(`/time-entries/${id}/complete`, { notes }),

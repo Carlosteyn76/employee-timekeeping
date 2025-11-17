@@ -129,6 +129,8 @@ router.post('/start', auth, async (req, res) => {
 // Pause time entry
 router.put('/:id/pause', auth, async (req, res) => {
   try {
+    const { notes } = req.body;
+    
     const timeEntry = await TimeEntry.findOne({
       _id: req.params.id,
       user: req.user._id,
@@ -141,6 +143,7 @@ router.put('/:id/pause', auth, async (req, res) => {
 
     timeEntry.status = 'paused';
     timeEntry.pausedAt = new Date();
+    if (notes) timeEntry.notes = notes.trim();
     await timeEntry.save();
     await timeEntry.populate('activity', 'name description');
 

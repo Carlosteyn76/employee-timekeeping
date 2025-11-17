@@ -91,10 +91,13 @@ const TimeTracking = () => {
     }
   };
 
-  const handlePauseEntry = async (entryId) => {
+  const handlePauseEntry = async (entryId, notes = '') => {
     try {
       setActionLoading({ [entryId]: 'pause' });
-      await timeEntriesAPI.pause(entryId);
+      await timeEntriesAPI.pause(entryId, notes);
+      setShowNotesModal(false);
+      setCurrentEntry(null);
+      setNotes('');
       setError('');
     } catch (err) {
       console.error('Pause entry error:', err);
