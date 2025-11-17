@@ -167,11 +167,11 @@ router.put('/:id/resume', auth, async (req, res) => {
     const timeEntry = await TimeEntry.findOne({
       _id: req.params.id,
       user: req.user._id,
-      status: 'paused'
+      status: { $in: ['paused', 'stopped'] }
     });
 
     if (!timeEntry) {
-      return res.status(404).json({ message: 'Paused time entry not found' });
+      return res.status(404).json({ message: 'Paused or stopped time entry not found' });
     }
 
     // Add paused duration
